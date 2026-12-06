@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoBondhu — UX Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #1a3a1a;
+    --green-mid: #2d5a2d;
+    --green-brand: #3b6d11;
+    --green-light: #639922;
+    --green-pale: #eaf3de;
+    --green-accent: #97c459;
+    --cream: #f7f5f0;
+    --charcoal: #1e1e1e;
+    --text-muted: #5a5a4a;
+    --text-body: #2c2c1e;
+    --white: #ffffff;
+    --border: rgba(59,109,17,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-body);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--green-brand);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green-dark); }
+
+ 
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 2rem 5rem;
+    background: var(--green-dark);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -10%; right: -5%;
+    width: 60vw; height: 80vh;
+    background: radial-gradient(ellipse, rgba(99,153,34,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(99,153,34,0.2);
+    color: var(--green-accent);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(99,153,34,0.3);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--green-accent); }
+  .hero-desc {
+    color: rgba(255,255,255,0.65);
+    font-size: 1.1rem;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero-meta-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .hero-meta-value {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+
+  /* SHARED SECTION STYLES */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--green-brand);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--green-brand);
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--charcoal);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-intro {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .divider { width: 100%; height: 1px; background: var(--border); margin: 0; }
+
+  /* OVERVIEW CARDS */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 4rem;
+  }
+  .overview-card { background: var(--white); padding: 2rem 1.5rem; }
+  .overview-card-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.6rem; }
+  .overview-card-val { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--charcoal); line-height: 1.3; }
+
+  /* PROBLEM */
+  .problem-section { background: var(--green-dark); }
+  .problem-inner {
+    max-width: 1100px; margin: 0 auto; padding: 6rem 2rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .problem-section .section-label { color: var(--green-accent); }
+  .problem-section .section-label::before { background: var(--green-accent); }
+  .problem-section h2 { color: var(--white); }
+  .problem-section .section-intro { color: rgba(255,255,255,0.6); max-width: 100%; }
+  .stat-block { display: flex; flex-direction: column; gap: 1.5rem; }
+  .stat-row { border-left: 3px solid var(--green-brand); padding-left: 1.2rem; }
+  .stat-number { font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--green-accent); line-height: 1; }
+  .stat-desc { color: rgba(255,255,255,0.55); font-size: 0.9rem; margin-top: 0.3rem; }
+
+  /* PERSONAS */
+  .personas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .persona-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .persona-header { background: var(--green-dark); padding: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .persona-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--green-brand); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: white; flex-shrink: 0; }
+  .persona-name { font-weight: 500; color: white; font-size: 1rem; }
+  .persona-role { color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-top: 0.1rem; }
+  .persona-body { padding: 1.5rem; }
+  .persona-section-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green-brand); font-weight: 500; margin-bottom: 0.6rem; margin-top: 1rem; }
+  .persona-section-title:first-child { margin-top: 0; }
+  .persona-tag { display: inline-block; background: var(--green-pale); color: var(--green-brand); font-size: 0.75rem; padding: 0.25rem 0.7rem; border-radius: 2rem; margin: 0.2rem 0.2rem 0 0; }
+  .persona-pain { font-size: 0.88rem; color: var(--text-muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 0.5rem; }
+  .persona-pain:last-child { border-bottom: none; }
+  .pain-dot { width: 6px; height: 6px; border-radius: 50%; background: #d85a30; flex-shrink: 0; margin-top: 0.55rem; }
+
+  /* USER FLOW */
+  .flow-section { background: var(--green-pale); }
+  .flow-inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+  .flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 3rem; position: relative; }
+  .flow-steps::before { content: ''; position: absolute; top: 28px; left: calc(12.5% + 8px); right: calc(12.5% + 8px); height: 2px; background: var(--green-brand); z-index: 0; }
+  .flow-step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 0.5rem; position: relative; }
+  .flow-step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--green-brand); color: white; font-family: 'DM Serif Display', serif; font-size: 1.4rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; position: relative; z-index: 1; border: 4px solid var(--green-pale); }
+  .flow-step-title { font-weight: 500; font-size: 0.95rem; color: var(--charcoal); margin-bottom: 0.4rem; }
+  .flow-step-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* ============================================================
+     WIREFRAMES — image slots only, no coded screens
+  ============================================================ */
+  .wireframes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+  .wireframe-block { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .wireframe-label { background: var(--green-dark); color: rgba(255,255,255,0.6); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.7rem 1.2rem; display: flex; align-items: center; gap: 0.5rem; }
+  .wireframe-label span { color: var(--green-accent); font-weight: 500; }
+  .wireframe-content { padding: 1.5rem; }
+
+  /* Image slot */
+  .img-slot {
+    width: 100%;
+    aspect-ratio: 9/16;
+    background: #f5f2ed;
+    border: 2px dashed #c8c4bc;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .img-slot img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+  .img-slot-icon { font-size: 2rem; opacity: 0.3; }
+  .img-slot-text { font-size: 0.82rem; color: #aaa; line-height: 1.6; }
+  .img-slot-hint { font-size: 0.72rem; color: #ccc; }
+
+  /*Figma */
+  .figma-section { background: var(--green-dark); }
+  .figma-inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+  .figma-section .section-label { color: var(--green-accent); }
+  .figma-section .section-label::before { background: var(--green-accent); }
+  .figma-section h2 { color: white; }
+  .figma-section .section-intro { color: rgba(255,255,255,0.6); max-width: 100%; }
+
+  .figma-links-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .figma-link-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .figma-link-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--green-accent);
+    font-weight: 500;
+  }
+  .figma-link-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: white;
+    line-height: 1.2;
+  }
+  .figma-link-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+  .figma-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--green-accent);
+    color: var(--green-dark);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.6rem 1.2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    margin-top: 0.5rem;
+    align-self: flex-start;
+    transition: opacity 0.2s;
+  }
+  .figma-cta:hover { opacity: 0.85; }
+  .figma-cta-arrow { font-size: 0.9rem; }
+
+  /* Figma note bar */
+  .figma-note {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green-brand);
+    border-radius: 0 12px 12px 0;
+    padding: 1.2rem 1.5rem;
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .figma-note-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .figma-note-text { font-size: 0.88rem; color: var(--text-muted); }
+  .figma-note-text a { color: var(--green-brand); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--green-brand); }
+  .figma-note-text strong { color: var(--charcoal); }
+
+  /* DESIGN DECISIONS */
+  .decisions-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .decision-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; }
+  .decision-num { font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--green-pale); line-height: 1; margin-bottom: 0.8rem; -webkit-text-stroke: 1px var(--green-brand); }
+  .decision-title { font-weight: 500; font-size: 1rem; margin-bottom: 0.5rem; color: var(--charcoal); }
+  .decision-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* IMPACT */
+  .impact-section { background: var(--green-dark); }
+  .impact-inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+  .impact-section .section-label { color: var(--green-accent); }
+  .impact-section .section-label::before { background: var(--green-accent); }
+  .impact-section h2 { color: white; }
+  .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .impact-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 2rem 1.5rem; }
+  .impact-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .impact-title { color: var(--green-accent); font-weight: 500; margin-bottom: 0.5rem; }
+  .impact-desc { color: rgba(255,255,255,0.55); font-size: 0.88rem; line-height: 1.6; }
+
+  /* LEARNINGS */
+  .learnings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .learning-item { display: flex; gap: 1rem; padding: 1.5rem; background: var(--white); border: 1px solid var(--border); border-radius: 14px; }
+  .learning-index { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--green-brand); opacity: 0.4; flex-shrink: 0; line-height: 1; margin-top: 0.1rem; }
+  .learning-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+  .learning-text strong { color: var(--charcoal); display: block; margin-bottom: 0.3rem; font-weight: 500; }
+
+  /* FOOTER */
+  footer { background: var(--charcoal); padding: 3rem 2rem; text-align: center; }
+  .footer-name { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: white; margin-bottom: 0.5rem; }
+  .footer-role { color: rgba(255,255,255,0.4); font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .footer-links { display: flex; justify-content: center; gap: 2rem; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--green-accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-content > * { animation: fadeUp 0.7s ease both; }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero-desc { animation-delay: 0.4s; }
+  .hero-meta { animation-delay: 0.55s; }
+
+  @media (max-width: 768px) {
+    .problem-inner { grid-template-columns: 1fr; }
+    .personas-grid, .wireframes-grid, .decisions-grid, .impact-grid, .learnings-grid, .figma-links-grid { grid-template-columns: 1fr; }
+    .flow-steps { grid-template-columns: 1fr 1fr; }
+    .flow-steps::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"></a>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#figma">Figma</a></li>
+    <li><a href="#impact">Impact</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+  
+============================================================ -->
+<section class="hero" style="max-width:none; padding:0;">
+  <div class="hero-content">
+    <div class="hero-tag">UX Case Study · 2025</div>
+    <h1>Eco<em>Bondhu</em> — Recycling that <em>rewards</em></h1>
+    <p class="hero-desc">A student-led smart recycling system for BRAC University that turns plastic waste into campus benefits — designed with user flows, personas, and an EcoPoints reward model.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Role</span>
+        <span class="hero-meta-value">UX Research & Design</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Team</span>
+        <span class="hero-meta-value">Group 04 · 6 members</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Course</span>
+        <span class="hero-meta-value">CST306 · BRACU</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Year</span>
+        <span class="hero-meta-value">Spring 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 01 — OVERVIEW -->
+<section id="overview">
+  <div class="section-label">01 · Overview</div>
+  <h2>The project at a glance</h2>
+  <p class="section-intro">EcoBondhu is a campus-first incentivised recycling initiative that uses smart machines and a digital wallet to reward students for recycling plastic waste.</p>
+  <div class="overview-grid">
+    <div class="overview-card">
+      <div class="overview-card-label">The Problem</div>
+      <div class="overview-card-val">No incentive for students to recycle on campus</div>
+    </div>
+    <div class="overview-card">
+      <div class="overview-card-label">My Contribution</div>
+      <div class="overview-card-val">UX research, personas, user flows, wireframes</div>
+    </div>
+    <div class="overview-card">
+      <div class="overview-card-label">Core Solution</div>
+      <div class="overview-card-val">EcoPoints redeemable for printing, food & library</div>
+    </div>
+    <div class="overview-card">
+      <div class="overview-card-label">Target Users</div>
+      <div class="overview-card-val">BRACU CSE students + faculty + staff</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 02 — PROBLEM -->
+<div class="problem-section">
+  <div class="problem-inner">
+    <div>
+      <div class="section-label" style="color:#97c459;">02 · The Problem</div>
+      <h2 style="color:white;">Plastic waste with no system to care</h2>
+      <p class="section-intro" style="color:rgba(255,255,255,0.6);max-width:100%;">Bangladesh generates ~821,000 tons of plastic waste annually. On campus, bins exist — but without any feedback loop or reward, students have no real motivation to use them consistently.</p>
+      <p style="color:rgba(255,255,255,0.45);font-size:0.85rem;margin-top:1rem;">Source: Majumder, 2023 · Dhaka Tribune</p>
+    </div>
+    <div class="stat-block">
+      <div class="stat-row">
+        <div class="stat-number">821K</div>
+        <div class="stat-desc">tons of plastic waste generated in Bangladesh annually</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-number">36%</div>
+        <div class="stat-desc">recycled — the rest ends up in landfills or open spaces</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-number">3× ↑</div>
+        <div class="stat-desc">increase in urban plastic consumption per capita since 2005</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 03 — RESEARCH & PERSONAS -->
+<section id="research">
+  <div class="section-label">03 · Research & Personas</div>
+  <h2>Who are we designing for?</h2>
+  <p class="section-intro">I benchmarked against global university RVM programs (Alabama, UCC Cork) and identified a clear gap: no student-led, localized model exists in Bangladesh that ties sustainability to everyday campus life.</p>
+
+  <div class="personas-grid">
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar">AR</div>
+        <div>
+          <div class="persona-name">Ahmed Rahman</div>
+          <div class="persona-role">CSE Student · Year 3 · Primary User</div>
+        </div>
+      </div>
+      <div class="persona-body">
+        <div class="persona-section-title">Goals</div>
+        <div>
+          <span class="persona-tag">Save money on campus</span>
+          <span class="persona-tag">Be eco-conscious</span>
+          <span class="persona-tag">Earn printing credits</span>
+        </div>
+        <div class="persona-section-title">Pain Points</div>
+        <div class="persona-pain"><div class="pain-dot"></div>No reward for recycling — feels pointless</div>
+        <div class="persona-pain"><div class="pain-dot"></div>Doesn't know how much impact he's making</div>
+        <div class="persona-pain"><div class="pain-dot"></div>Cafeteria costs eat into his monthly budget</div>
+        <div class="persona-section-title">Quote</div>
+        <p style="font-size:0.85rem;color:var(--text-muted);font-style:italic;">"If I could get cafeteria discounts just by dropping a bottle — I'd do it every single day."</p>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar" style="background:#5a3d1a;">SR</div>
+        <div>
+          <div class="persona-name">Dr. Sadia Rahman</div>
+          <div class="persona-role">Faculty Member · Secondary User</div>
+        </div>
+      </div>
+      <div class="persona-body">
+        <div class="persona-section-title">Goals</div>
+        <div>
+          <span class="persona-tag">Encourage student habits</span>
+          <span class="persona-tag">Track campus impact</span>
+        </div>
+        <div class="persona-section-title">Pain Points</div>
+        <div class="persona-pain"><div class="pain-dot"></div>No visibility into campus recycling data</div>
+        <div class="persona-pain"><div class="pain-dot"></div>Students don't take sustainability seriously</div>
+        <div class="persona-pain"><div class="pain-dot"></div>No structured platform to encourage green behavior</div>
+        <div class="persona-section-title">Quote</div>
+        <p style="font-size:0.85rem;color:var(--text-muted);font-style:italic;">"I want students to own sustainability — not just hear about it in a lecture."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 04 — USER FLOW -->
+<div class="flow-section">
+  <div class="flow-inner">
+    <div class="section-label">04 · User Flow</div>
+    <h2>From bottle to benefit</h2>
+    <p class="section-intro">The core user journey — simple enough for any student to complete in under two minutes.</p>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-step-num">1</div>
+        <div class="flow-step-title">Scan BRAC ID</div>
+        <div class="flow-step-desc">Student taps RFID-enabled card on the machine to authenticate</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">2</div>
+        <div class="flow-step-title">Insert Plastic</div>
+        <div class="flow-step-desc">Bottle goes in — sensors detect type and weight automatically</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">3</div>
+        <div class="flow-step-title">Earn EcoPoints</div>
+        <div class="flow-step-desc">Points credited to digital wallet based on plastic weight (50 pts/kg)</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">4</div>
+        <div class="flow-step-title">Track & Redeem</div>
+        <div class="flow-step-desc">Open the app — view stats, leaderboard, and redeem for rewards</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+  SECTION 05 — WIREFRAMES
+  YOUR FIGMA SCREENSHOTS GO HERE.
+
+  HOW TO ADD YOUR SCREENSHOTS:
+  ─────────────────────────────
+  1. Export each screen from Figma as JPG or PNG
+  2. Save them in the SAME folder as this HTML file
+  3. Inside each .img-slot div below, ADD this line:
+       <img src="YOUR-FILENAME.jpg" alt="screen name">
+     e.g. <img src="dashboard.jpg" alt="Dashboard screen">
+
+  There are 4 slots — one per screen:
+    Slot 1 → Login screen
+    Slot 2 → Dashboard screen
+    Slot 3 → Recycle Journey screen
+    Slot 4 → Rewards screen
+
+  The dashed placeholder disappears once the image is added.
+============================================================ -->
+<section id="design">
+  <div class="section-label">05 · Wireframes & Screens</div>
+  <h2>Lo-fi to hi-fi</h2>
+  <p class="section-intro">Four screens across the core user journey — from login through to rewards redemption. Designed in Figma, starting with lo-fidelity wireframes and refined into a hi-fidelity prototype.</p>
+
+  <div class="wireframes-grid">
+
+    <!-- SLOT 1: Login screen -->
+    <div class="wireframe-block">
+      <div class="wireframe-label">Screen 01 — <span>Login</span></div>
+      <div class="wireframe-content">
+        <div class="img-slot">
+          <img src="homepage.jpg" alt="LogIn screen">
+        </div>
+      </div>
+    </div>
+
+    <!-- SLOT 2: Dashboard screen -->
+    <div class="wireframe-block">
+      <div class="wireframe-label">Screen 02 — <span>Dashboard</span></div>
+      <div class="wireframe-content">
+        <div class="img-slot">
+          <img src="Dashboard.jpg" alt="Dashboard screen">
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- SLOT 3: Recycle Journey screen -->
+    <div class="wireframe-block">
+      <div class="wireframe-label">Screen 03 — <span>Recycle Journey</span></div>
+      <div class="wireframe-content">
+        <div class="img-slot">
+            <img src="Recycle Journey.jpg" alt="Recycle screen">
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- SLOT 4: Rewards screen -->
+    <div class="wireframe-block">
+      <div class="wireframe-label">Screen 04 — <span>Rewards</span></div>
+      <div class="wireframe-content">
+        <div class="img-slot">
+            <img src="Reward.jpg" alt="Reward screen">
+          
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Small note below wireframes -->
+  <div class="figma-note">
+    <div class="figma-note-icon">🎨</div>
+    <div class="figma-note-text">
+      <strong>Designed in Figma.</strong>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================
+  SECTION 06 — FIGMA JOURNEY
+  PASTE YOUR FIGMA LINKS HERE.
+
+  HOW TO GET YOUR FIGMA SHARE LINK:
+  ──────────────────────────────────
+  1. Open your Figma file
+  2. Click "Share" (top right)
+  3. Set to "Anyone with the link can view"
+  4. Copy the link
+  5. Paste it in the href="" below — replacing YOUR_FIGMA_LINK_HERE
+
+  There are two cards:
+    Card 1 → Lo-fi wireframes link
+    Card 2 → Hi-fi prototype link
+  If you only have one file, just use the same link for both
+  or remove one card entirely.
+============================================================ -->
+<div class="figma-section" id="figma">
+  <div class="figma-inner">
+    <div class="section-label">06 · Figma Journey</div>
+    <h2 style="color:white;">From sketch to prototype</h2>
+    <p class="section-intro">The full design process — lo-fidelity wireframes establishing structure, refined into a clickable hi-fidelity prototype with interactions and components.</p>
+
+    <div class="figma-links-grid">
+
+
+      <!-- CARD 1: UX Research -->
+      <div class="figma-link-card">
+        <div class="figma-link-tag">Stage 01 · UX Research</div>
+        <div class="figma-link-title">Research & Discovery</div>
+        <div class="figma-link-desc">
+          Conducted benchmarking against global university recycling programs, defined user personas, and mapped the core user journey — all grounded in real data gathered as a team on plastic waste in Bangladesh.
+        </div>
+  
+        <a class="figma-cta" href="https://www.figma.com/proto/0FIUoL7N7PNM9WP0M0iOro/EcoBondhu-UX-Cae-study?node-id=1-4&p=f&t=koMXkaCHeTIHlsu8-0&scaling=contain&content-scaling=fixed&page-id=1%3A2" target="_blank">
+          View research file <span class="figma-cta-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- CARD 1: Lo-fi wireframes -->
+      <div class="figma-link-card">
+        <div class="figma-link-tag">Stage 02 · Wirefrmaing & Prototype </div>
+        <div class="figma-link-title">Wireframes</div>
+        <div class="figma-link-desc">
+          Low-fidelity screens focusing on layout, hierarchy, and user flow — built before any colour or styling decisions were made. Covers all 4 core screens.
+        </div>
+        
+        <a class="figma-cta" href="https://www.figma.com/design/0FIUoL7N7PNM9WP0M0iOro/EcoBondhu-UX-Cae-study?node-id=202-52&p=f&t=koMXkaCHeTIHlsu8-0" target="_blank">
+          View lo-fi wireframes <span class="figma-cta-arrow">→</span>
+        </a>
+      </div>
+
+      
+
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 07 — DESIGN DECISIONS -->
+<section>
+  <div class="section-label">07 · Design Decisions</div>
+  <h2>Why these choices?</h2>
+  <p class="section-intro">Every design decision was grounded in research findings and the real constraints of a Bangladeshi university campus.</p>
+
+  <div class="decisions-grid">
+    <div class="decision-card">
+      <div class="decision-num">01</div>
+      <div class="decision-title">RFID over manual login</div>
+      <div class="decision-desc">Students already carry their BRAC ID everywhere. Eliminating a separate login removes friction at the machine — the biggest drop-off point in similar systems globally.</div>
+    </div>
+    <div class="decision-card">
+      <div class="decision-num">02</div>
+      <div class="decision-title">Campus rewards, not cash</div>
+      <div class="decision-desc">Cash refunds require banking integration. Printing credits, cafeteria discounts, and library waivers are things students want daily — manageable internally without external payments.</div>
+    </div>
+    <div class="decision-card">
+      <div class="decision-num">03</div>
+      <div class="decision-title">Weight-based points, not count</div>
+      <div class="decision-desc">Counting bottles is gameable. Weight is tamper-resistant and directly maps to recycling value — making the system fairer and more honest.</div>
+    </div>
+    <div class="decision-card">
+      <div class="decision-num">04</div>
+      <div class="decision-title">Leaderboard with daily caps</div>
+      <div class="decision-desc">Gamification drives adoption, but uncapped leaderboards invite abuse. A daily redemption cap prevents reward farming while keeping competition intact.</div>
+    </div>
+    
+    <div class="decision-card">
+      <div class="decision-num">05</div>
+      <div class="decision-title">Low-cost, locally buildable</div>
+      <div class="decision-desc">Unlike imported RVMs, the machine uses local components — IR sensor, Raspberry Pi, camera module — keeping the prototype under ৳50,000.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 08 — IMPACT -->
+<div class="impact-section">
+  <div class="impact-inner">
+    <div class="section-label">08 · Projected Impact</div>
+    <h2 style="color:white;">What success looks like</h2>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-icon">🌍</div>
+        <div class="impact-title">Environmental</div>
+        <div class="impact-desc">4,500 kg of plastic collected monthly at full student participation. Collected PET sold to local recyclers — diverting waste from landfills.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">🎓</div>
+        <div class="impact-title">Educational</div>
+        <div class="impact-desc">Stronger student sustainability awareness through gamified tracking, real-time CO₂ savings data, and campus-wide leaderboards.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">💰</div>
+        <div class="impact-title">Economic</div>
+        <div class="impact-desc">৳270,000/month in projected revenue. Break-even within 27 months. 60% returned to investors, 40% reinvested in expansion.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 09 — REFLECTIONS -->
+<section id="impact">
+  <div class="section-label">09 · Reflections</div>
+  <h2>What I learned</h2>
+  <p class="section-intro">This was my first end-to-end UX process on a real product concept — building on research, real constraints, and actual user context.</p>
+
+  <div class="learnings-grid">
+    <div class="learning-item">
+      <div class="learning-index">01</div>
+      <div class="learning-text">
+        <strong>Design for the least motivated user</strong>
+        If a system only works when users are already eco-conscious, it won't scale. Designing rewards around everyday student needs meant the system worked even for people who didn't care about sustainability — yet.
+      </div>
+    </div>
+    <div class="learning-item">
+      <div class="learning-index">02</div>
+      <div class="learning-text">
+        <strong>Benchmarking is a design tool</strong>
+        Reviewing Alabama's and UCC Cork's RVM programs gave me concrete precedent to argue design decisions with data — not just intuition.
+      </div>
+    </div>
+    <div class="learning-item">
+      <div class="learning-index">03</div>
+      <div class="learning-text">
+        <strong>Constraints spark creativity</strong>
+        The ৳50,000 budget forced us toward a locally-built solution — which turned out to be a competitive differentiator, not a compromise.
+      </div>
+    </div>
+    <div class="learning-item">
+      <div class="learning-index">04</div>
+      <div class="learning-text">
+        <strong>Ethics and UX overlap more than I expected</strong>
+        Data privacy, reward abuse prevention, inclusivity — these weren't afterthoughts. They were design requirements that shaped the system from the start.
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-name">Nusrat Jahan Farin</div>
+  <div class="footer-role">CS Graduate · Aspiring UX Designer · BRAC University 2025</div>
+  <div class="footer-links">
+    <a href="#">Portfolio</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Email</a>
+  </div>
+</footer>
+
+</body>
+</html>
